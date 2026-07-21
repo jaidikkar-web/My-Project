@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraHealth AI - Dynamic GenAI Health & Wellness Companion</title>
+    <meta name="description" content="Generative AI-powered dynamic web application for health awareness, symptom explanation, preventive care guidelines, and interactive health QA.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css"
+</head>
+<body>
+    <!-- Top Mandatory Medical Disclaimer Bar -->
+    <aside class="disclaimer-banner" role="alert" aria-label="Medical Disclaimer">
+        <div class="disclaimer-content">
+            <span class="disclaimer-badge">⚠️ Medical Disclaimer</span>
+            <p>
+                AuraHealth AI provides educational health awareness and GenAI information only. 
+                <strong>It does NOT replace professional medical advice, diagnosis, or treatment.</strong> 
+                In a medical emergency, call 911 or visit your nearest emergency room immediately.
+            </p>
+        </div>
+    </aside>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Navigation Header -->
+        <header class="navbar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                        <path d="M12 5v14"></path>
+                        <path d="M5 12h14"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>AuraHealth <span class="accent-text">AI</span></h1>
+                    <span class="brand-tagline">Generative Health Companion</span>
+                </div>
+            </div>
+
+            <div class="header-status">
+                <span class="status-indicator">
+                    <span class="pulse-dot"></span>
+                    <span id="backend-status">GenAI Engine Active</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- Dynamic Tabs Navigation -->
+        <nav class="tab-navigation" aria-label="Application Modules">
+            <button class="tab-btn active" data-tab="tab-chat" id="tab-chat-btn">
+                <span class="tab-icon">💬</span>
+                <span class="tab-label">AI Assistant</span>
+            </button>
+            <button class="tab-btn" data-tab="tab-symptoms" id="tab-symptoms-btn">
+                <span class="tab-icon">🩺</span>
+                <span class="tab-label">Symptom Explainer</span>
+            </button>
+            <button class="tab-btn" data-tab="tab-preventive" id="tab-preventive-btn">
+                <span class="tab-icon">🛡️</span>
+                <span class="tab-label">Preventive Care</span>
+            </button>
+            <button class="tab-btn" data-tab="tab-hub" id="tab-hub-btn">
+                <span class="tab-icon">💡</span>
+                <span class="tab-label">Health Knowledge Hub</span>
+            </button>
+        </nav>
+
+        <!-- Tab 1: AI Chat Assistant -->
+        <main id="tab-chat" class="tab-content active">
+            <div class="chat-wrapper">
+                <div class="chat-header">
+                    <div class="chat-title">
+                        <h2>Interactive Health Q&A</h2>
+                        <p>Ask anything regarding nutrition, sleep, symptoms, or preventive wellness.</p>
+                    </div>
+                    <div class="suggested-chips">
+                        <span class="chip-label">Try asking:</span>
+                        <button class="chip-btn" data-prompt="What are the common causes of tension headaches?">🧠 Causes of Tension Headaches</button>
+                        <button class="chip-btn" data-prompt="How can I improve my sleep quality naturally?">🌙 Natural Sleep Improvement</button>
+                        <button class="chip-btn" data-prompt="What foods help boost my immune system?">🥑 Immune Boosting Nutrition</button>
+                        <button class="chip-btn" data-prompt="When is a fever considered dangerous for adults?">🌡️ High Fever Warnings</button>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chat-messages" aria-live="polite">
+                    <div class="message message-ai">
+                        <div class="avatar">🤖</div>
+                        <div class="message-bubble">
+                            <div class="message-sender">AuraHealth AI Assistant</div>
+                            <div class="message-text">
+                                Hello! I am your GenAI-powered health companion. I can help explain symptoms, suggest evidence-based preventive care, and answer health questions.
+                                <br><br>
+                                <em>What health topic or question would you like to explore today?</em>
+                            </div>
+                            <div class="message-disclaimer-tag">ℹ️ Educational AI Guidance - Not medical advice</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <form id="chat-form" class="chat-form">
+                        <input 
+                            type="text" 
+                            id="chat-input" 
+                            placeholder="Ask a health question (e.g. 'How does dehydration cause headaches?')..." 
+                            required
+                            autocomplete="off"
+                        >
+                        <button type="submit" id="send-btn" class="send-btn">
+                            <span>Send</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <!-- Tab 2: Symptom Explainer -->
+        <section id="tab-symptoms" class="tab-content">
+            <div class="module-card">
+                <div class="module-header">
+                    <h2>🩺 GenAI Symptom Explainer</h2>
+                    <p>Describe your discomfort or symptoms to receive a detailed breakdown of potential causes, home care guidelines, and critical red flags.</p>
+                </div>
+
+                <form id="symptom-form" class="symptom-form">
+                    <div class="form-group">
+                        <label for="symptom-input">Describe your symptoms in detail <span class="req">*</span></label>
+                        <textarea 
+                            id="symptom-input" 
+                            rows="4" 
+                            placeholder="e.g. Sharp pain in lower back after lifting heavy box, accompanied by mild muscle tightness..." 
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="symptom-duration">Duration</label>
+                            <select id="symptom-duration">
+                                <option value="Less than 24 hours">Less than 24 hours</option>
+                                <option value="1 to 3 days">1 to 3 days</option>
+                                <option value="1 week">1 week</option>
+                                <option value="More than 2 weeks">More than 2 weeks</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="symptom-severity">Perceived Severity</label>
+                            <select id="symptom-severity">
+                                <option value="Mild (Noticeable but doesn't hinder daily work)">Mild</option>
+                                <option value="Moderate (Uncomfortable, limits some activities)" selected>Moderate</option>
+                                <option value="Severe (Intense, significantly limits function)">Severe</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="age-group">Age Group</label>
+                            <select id="age-group">
+                                <option value="Young Adult (18-30)">Young Adult (18-30)</option>
+                                <option value="Adult (31-50)" selected>Adult (31-50)</option>
+                                <option value="Older Adult (51+)">Older Adult (51+)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="analyze-symptoms-btn" class="action-btn">
+                        <span>Analyze Symptoms with GenAI</span>
+                        <div class="btn-spinner hidden" id="symptom-spinner"></div>
+                    </button>
+                </form>
+
+                <div id="symptom-results" class="results-container hidden">
+                    <div class="results-header">
+                        <h3>AI Analysis & Triage Explanation</h3>
+                        <span class="badge badge-info">Generated by AI Engine</span>
+                    </div>
+                    <div class="results-body markdown-content" id="symptom-output"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 3: Preventive Care Planner -->
+        <section id="tab-preventive" class="tab-content">
+            <div class="module-card">
+                <div class="module-header">
+                    <h2>🛡️ Personal Preventive Care Plan Generator</h2>
+                    <p>Generate customized, evidence-backed preventive care recommendations based on your age, activity, and wellness focus areas.</p>
+                </div>
+
+                <form id="preventive-form" class="preventive-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="prev-age">Age</label>
+                            <input type="number" id="prev-age" min="18" max="100" value="28" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prev-gender">Gender Identity</label>
+                            <select id="prev-gender">
+                                <option value="General">General / Prefer not to say</option>
+                                <option value="Female">Female</option>
+                                <option value="Male">Male</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prev-lifestyle">Current Physical Activity</label>
+                            <select id="prev-lifestyle">
+                                <option value="Sedentary (Desk job, limited exercise)">Sedentary</option>
+                                <option value="Moderate Activity (1-3 sessions/week)" selected>Moderate Activity</option>
+                                <option value="Highly Active (4+ exercise sessions/week)">Highly Active</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Health Focus Areas (Multiple)</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="focus" value="Cardiovascular Health" checked>
+                                <span>❤️ Heart & Cardio</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="focus" value="Sleep Hygiene & Recovery" checked>
+                                <span>🌙 Sleep & Recovery</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="focus" value="Mental Wellness & Stress Resilience" checked>
+                                <span>🧘 Stress & Mind</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="focus" value="Gut & Digestive Health">
+                                <span>🥑 Gut Health</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="focus" value="Immune System Optimization">
+                                <span>🛡️ Immune Support</span>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="focus" value="Postural & Musculoskeletal Strength">
+                                <span>🦴 Joint & Posture</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="generate-plan-btn" class="action-btn">
+                        <span>Generate Custom Preventive Plan</span>
+                        <div class="btn-spinner hidden" id="plan-spinner"></div>
+                    </button>
+                </form>
+
+                <div id="preventive-results" class="results-container hidden">
+                    <div class="results-header">
+                        <h3>Your Tailored Preventive Health Roadmap</h3>
+                        <span class="badge badge-success">GenAI Blueprint</span>
+                    </div>
+                    <div class="results-body markdown-content" id="preventive-output"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 4: Health Knowledge Hub -->
+        <section id="tab-hub" class="tab-content">
+            <div class="module-card">
+                <div class="module-header">
+                    <h2>💡 AI Health Insights & Myth Busters</h2>
+                    <p>Explore real-time AI curated health awareness tips, preventive science facts, and common health myth debunks.</p>
+                </div>
+
+                <div class="insights-grid" id="insights-grid">
+                    <div class="insight-skeleton">Loading AI insights...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Footer Callout -->
+        <footer class="footer">
+            <div class="emergency-banner">
+                <div class="emergency-icon">🚨</div>
+                <div class="emergency-text">
+                    <strong>Experiencing a severe medical emergency?</strong>
+                    <span>Call emergency services immediately (USA: 911 | EU: 112 | India: 112/102). Do not wait for AI responses.</span>
+                </div>
+            </div>
+            <div class="footer-meta">
+                <p>&copy; 2026 AuraHealth AI Dynamic Application. Built for Responsible Generative AI Health Awareness.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
